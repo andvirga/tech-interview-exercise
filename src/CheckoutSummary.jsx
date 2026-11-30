@@ -26,10 +26,27 @@ export default function CheckoutSummary({ courseId }) {
   }
 
   return (
-    <>
-      <input value={coupon} onChange={(e) => setCoupon(e.target.value)} />
-      <p>Total: ${total / 100}</p>
-      <button onClick={handlePay}>Pay</button>
-    </>
+    <section className="summary">
+      <div className="field">
+        <label htmlFor="coupon">Coupon code</label>
+        <input
+          id="coupon"
+          placeholder="e.g. SAVE10"
+          aria-describedby="coupon-hint"
+          value={coupon}
+          onChange={(e) => setCoupon(e.target.value)}
+        />
+        <p id="coupon-hint" className="hint">
+          Try SAVE10 or HALF.
+        </p>
+      </div>
+      <div className="total">
+        <span>Total</span>
+        <strong>${total / 100}</strong>
+      </div>
+      <button className="pay" onClick={handlePay}>
+        Pay
+      </button>
+    </section>
   );
 }

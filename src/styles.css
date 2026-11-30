@@ -1,0 +1,130 @@
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --text: #1a1d23;
+  --muted: #5b6270;
+  --border: #d7dbe2;
+  --accent: #2f5bea;
+  --accent-hover: #2148c7;
+  --accent-text: #ffffff;
+  --focus: #2f5bea;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14161a;
+    --surface: #1e2127;
+    --text: #eceef2;
+    --muted: #a3aab8;
+    --border: #353a44;
+    --accent: #6c8cff;
+    --accent-hover: #8aa3ff;
+    --accent-text: #0d1020;
+    --focus: #8aa3ff;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+.checkout {
+  max-width: 480px;
+  margin: 48px auto;
+  padding: 0 16px;
+}
+
+.checkout h1 {
+  margin: 0 0 4px;
+  font-size: 1.75rem;
+}
+
+.subtitle {
+  margin: 0 0 24px;
+  color: var(--muted);
+}
+
+.card {
+  display: grid;
+  gap: 20px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.summary {
+  display: grid;
+  gap: 20px;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 1.1rem;
+}
+
+.total strong {
+  font-size: 1.5rem;
+}
+
+.pay {
+  padding: 12px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent-text);
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.pay:hover {
+  background: var(--accent-hover);
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.pay:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
