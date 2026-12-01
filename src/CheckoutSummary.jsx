@@ -7,9 +7,15 @@ export default function CheckoutSummary({ courseId }) {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    fetch(`/api/quote?course=${courseId}&coupon=${coupon}`)
-      .then((r) => r.json())
-      .then(setQuote);
+    const controller = new AbortController();
+    const params = new URLSearchParams({ course: courseId, coupon });
+
+    const loadQuote = async () => {
+      const res = await fetch(`/api/quote?${params}`, { signal: controller.signal });
+      setQuote(await res.json());
+    };
+
+    loadQuote();
   }, [coupon]);
 
   useEffect(() => {
